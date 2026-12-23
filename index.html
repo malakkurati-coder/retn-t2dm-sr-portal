@@ -5,32 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة المراجعة المنهجية — RETN ومرض السكري من النوع الثاني</title>
   <style>
-    :root { --bg:#f1f5f9; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --primary:#1e3a8a; --accent:#0f766e; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-    header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:1.5rem 1.25rem; }
-    .wrap { max-width:1160px; margin:0 auto; }
-    nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1rem; }
-    nav button { border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.1); color:#fff; padding:.48rem .85rem; border-radius:.55rem; cursor:pointer; }
-    nav button.active { background:#fff; color:var(--ink); font-weight:700; }
-    main { padding:1.5rem 1.25rem 3rem; }
-    section { display:none; }
-    section.active { display:block; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:1.25rem; margin-bottom:1rem; }
-    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem; }
-    .kpi { background:#f8fafc; border:1px solid var(--line); border-radius:.65rem; padding:.75rem; text-align:center; }
-    .kpi strong { display:block; font-size:1.35rem; color:var(--primary); }
-    table { width:100%; border-collapse:collapse; font-size:.88rem; }
-    th,td { padding:.55rem; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; }
-    th { background:#f8fafc; }
-    .toolbar { display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0; align-items:center; }
-    input,select { padding:.45rem .65rem; border:1px solid #cbd5e1; border-radius:.45rem; font-family:inherit; }
-    .btn { background:var(--primary); color:#fff; border:0; padding:.48rem .85rem; border-radius:.45rem; cursor:pointer; font-weight:600; }
-    .btn-sec { background:var(--accent); }
-    .pager { display:flex; gap:.5rem; align-items:center; margin-top:.75rem; flex-wrap:wrap; }
-    .badge { padding:.15rem .5rem; border-radius:999px; font-size:.78rem; background:#e2e8f0; }
-    .badge.inc { background:#dcfce7; color:#166534; }
-    .badge.exc { background:#fee2e2; color:#991b1b; }
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --primary: #1e3a8a;
+      --accent: #0f766e;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 1.6rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header h1 { margin: 0 0 .35rem; font-size: 1.45rem; }
+    header p { margin: 0; opacity: .92; font-size: .95rem; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+    .quick-links a {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      text-decoration: none;
+      padding: .28rem .75rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      border: 1px solid rgba(255,255,255,.22);
+    }
+    .quick-links a:hover { background: rgba(255,255,255,.25); }
+    nav { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+    nav button {
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      padding: .48rem .85rem;
+      border-radius: .55rem;
+      cursor: pointer;
+      font-size: .88rem;
+    }
+    nav button.active { background: #fff; color: var(--ink); font-weight: 700; }
+    main { padding: 1.5rem 1.25rem 3rem; }
+    section { display: none; }
+    section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(15,23,42,.04);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .65rem; }
+    h2 { margin: 0 0 .7rem; font-size: 1.2rem; color: var(--primary); }
+    h3 { margin: 0 0 .5rem; font-size: 1.02rem; }
+    .muted { color: var(--muted); font-size: .88rem; }
+    .pyramid-level {
+      border-radius: .7rem; padding: .9rem 1.1rem; margin: .5rem auto;
+      color: #fff; text-align: center; font-size: .93rem;
+    }
+    .lvl-top { width: 70%; background: #1d4ed8; }
+    .lvl-mid { width: 85%; background: #0f766e; }
+    .lvl-base { width: 100%; background: var(--warn); }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: .85rem;
+      border-radius: .55rem; overflow-x: auto; font-size: .83rem;
+      direction: ltr; text-align: left; white-space: pre-wrap; word-break: break-word;
+    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0; align-items: center; }
+    input[type="text"], input[type="number"], select {
+      padding: .46rem .65rem; border: 1px solid #cbd5e1;
+      border-radius: .45rem; font-family: inherit; font-size: .9rem;
+    }
+    .btn {
+      background: var(--primary); color: #fff; border: 0;
+      padding: .48rem .88rem; border-radius: .48rem; cursor: pointer;
+      font-size: .88rem; font-weight: 600;
+    }
+    .btn-sec { background: var(--accent); }
+    .btn-out { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .prisma-box {
+      border: 1.5px solid #cbd5e1; border-radius: .65rem;
+      padding: .75rem; background: #f8fafc;
+    }
+    .prisma-box label { display: block; font-size: .83rem; color: var(--muted); margin-bottom: .3rem; }
+    .prisma-box input { width: 100%; font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .kpi {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+      padding: .7rem .85rem; border-radius: .65rem; text-align: center;
+    }
+    .kpi strong { display: block; font-size: 1.35rem; }
+    .country-card {
+      border: 1px solid var(--line); border-radius: .6rem; padding: .58rem .7rem;
+      display: flex; align-items: center; justify-content: space-between; background: #f8fafc;
+    }
+    .country-card.has-data { background: #ecfdf5; border-color: #6ee7b7; }
+    .country-card input { width: 60px; text-align: center; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { padding: .55rem; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 700; }
+    .check-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: .6rem; padding: .55rem 0; border-bottom: 1px solid var(--line);
+    }
+    .badge { padding: .15rem .5rem; border-radius: 999px; font-size: .78rem; background: #e2e8f0; }
+    .badge.inc { background: #dcfce7; color: #166534; }
+    .badge.exc { background: #fee2e2; color: #991b1b; }
+    .pager { display: flex; gap: .5rem; align-items: center; margin-top: .75rem; flex-wrap: wrap; }
+    .toast {
+      position: fixed; bottom: 18px; left: 18px;
+      background: #0f172a; color: #fff; padding: .6rem 1rem;
+      border-radius: .55rem; font-size: .88rem; display: none; z-index: 999;
+    }
+    @media (max-width: 640px) { .lvl-top, .lvl-mid, .lvl-base { width: 100%; } }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
@@ -38,19 +136,36 @@
   <header>
     <div class="wrap">
       <h1>بوابة المراجعة المنهجية: RETN ومرض السكري من النوع الثاني (22 دولة عربية)</h1>
-      <p>إدارة التسلسل الهرمي لقواعد البيانات، استيراد آلاف الأوراق (CSV/XLSX)، الفرز، كشف التكرار، وتدقيق الجودة.</p>
+      <p>منصة موحدة للتسلسل الهرمي لقواعد البيانات، الجمل الشرطية، استيراد وفرز آلاف الأوراق، PRISMA 2020، SNPs، وتقييم الجودة.</p>
+      <div class="quick-links">
+        <a href="https://www.crd.york.ac.uk/prospero/" target="_blank" rel="noopener">PROSPERO</a>
+        <a href="https://www.rayyan.ai/" target="_blank" rel="noopener">Rayyan</a>
+        <a href="https://revman.cochrane.org/" target="_blank" rel="noopener">RevMan</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a>
+        <a href="https://www.ebi.ac.uk/gwas/" target="_blank" rel="noopener">GWAS Catalog</a>
+        <a href="https://www.prisma-statement.org/" target="_blank" rel="noopener">PRISMA 2020</a>
+      </div>
       <nav id="tabs">
-        <button data-tab="dbs-tab" class="active">قواعد البيانات (12)</button>
+        <button data-tab="dbs-tab" class="active">الهرم وقواعد البيانات (12)</button>
+        <button data-tab="queries-tab">الجمل الشرطية</button>
         <button data-tab="papers-tab">سجل الأوراق والفرز</button>
-        <button data-tab="qa-tab">تدقيق الجودة والملفات</button>
+        <button data-tab="prisma-tab">تدفق PRISMA 2020</button>
+        <button data-tab="countries-tab">الدول العربية الـ 22</button>
+        <button data-tab="snps-tab">مرجع الجين (SNPs)</button>
+        <button data-tab="quality-tab">الجودة والتدقيق</button>
+        <button data-tab="checklist-tab">تتبع الفريق</button>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- 1. الهرم وقواعد البيانات -->
     <section id="dbs-tab" class="active">
       <div class="card">
         <h2>التسلسل الهرمي الكامل لقواعد البيانات</h2>
+        <div class="pyramid-level lvl-top"><strong>1. الأساسية:</strong> PubMed/MEDLINE • Embase • Scopus • Web of Science Core Collection</div>
+        <div class="pyramid-level lvl-mid"><strong>2. الإقليمية:</strong> IMEMR (WHO) • AJOL</div>
+        <div class="pyramid-level lvl-base"><strong>3. الفرعية والتكميلية:</strong> ScienceDirect • Cochrane CENTRAL • OpenAlex • Europe PMC • Google Scholar • GWAS Catalog</div>
         <div class="toolbar">
           <select id="tier-filter">
             <option value="all">كل المستويات</option>
@@ -58,6 +173,7 @@
             <option value="regional">الإقليمية</option>
             <option value="sub">الفرعية والتكميلية</option>
           </select>
+          <button class="btn btn-sec" onclick="downloadTemplateCSV()">تحميل قالب استخراج البيانات (CSV)</button>
         </div>
         <table>
           <thead><tr><th>المستوى</th><th>القاعدة</th><th>النوع</th><th>ملاحظة</th></tr></thead>
@@ -66,220 +182,30 @@
       </div>
     </section>
 
+    <!-- 2. الجمل الشرطية -->
+    <section id="queries-tab">
+      <div class="card">
+        <h3>PubMed / MEDLINE</h3>
+        <pre id="q-pubmed">("RETN"[Title/Abstract] OR "resistin"[Title/Abstract] OR "resistance to insulin"[Title/Abstract] OR "Resistin"[Mesh]) AND ("polymorphism*"[Title/Abstract] OR "variant*"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "SNP"[Title/Abstract] OR "single nucleotide polymorphism*"[Title/Abstract] OR "genotype*"[Title/Abstract] OR "allele*"[Title/Abstract] OR "genetic variation"[Title/Abstract] OR "genetic variant*"[Title/Abstract] OR "Polymorphism, Genetic"[Mesh] OR "Genotype"[Mesh]) AND ("type 2 diabetes"[Title/Abstract] OR "type II diabetes"[Title/Abstract] OR "T2DM"[Title/Abstract] OR "non-insulin-dependent diabetes"[Title/Abstract] OR "NIDDM"[Title/Abstract] OR "Diabetes Mellitus, Type 2"[Mesh])</pre>
+        <button class="btn" onclick="copyQuery('q-pubmed')">نسخ استعلام PubMed</button>
+      </div>
+      <div class="card">
+        <h3>Scopus / Web of Science / ScienceDirect</h3>
+        <pre id="q-scopus">("RETN" OR "resistin") AND ("polymorphism*" OR "variant*" OR "SNP" OR "genotype*" OR "allele*") AND ("type 2 diabetes" OR "T2DM" OR "NIDDM")</pre>
+        <button class="btn" onclick="copyQuery('q-scopus')">نسخ استعلام Scopus / WoS / ScienceDirect</button>
+      </div>
+      <div class="card">
+        <h3>Google Scholar (تكميلي)</h3>
+        <pre id="q-gs">("RETN" OR "resistin") (polymorphism OR variant OR SNP OR "rs1862513" OR "rs3745367") ("type 2 diabetes" OR T2DM) Arab</pre>
+        <button class="btn" onclick="copyQuery('q-gs')">نسخ استعلام Google Scholar</button>
+      </div>
+    </section>
+
+    <!-- 3. سجل الأوراق والفرز -->
     <section id="papers-tab">
       <div class="card">
-        <h2>استيراد وإدارة الأوراق البحثية (يدعم الآلاف محلياً)</h2>
+        <h2>استيراد وإدارة الأوراق البحثية (CSV / XLSX)</h2>
         <div class="toolbar">
           <input type="file" id="file-input" accept=".csv,.xlsx,.xls" />
-          <button class="btn btn-sec" onclick="dedupePapers()">كشف وإزالة التكرار (عنوان/سنة)</button>
-          <button class="btn" onclick="exportCleanCSV()">تصدير CSV نظيف</button>
-        </div>
-        <div class="grid-4" id="kpi-row"></div>
-        <div class="toolbar">
-          <input type="text" id="search-box" placeholder="بحث في العنوان/المؤلف/السبب..." />
-          <select id="decision-filter">
-            <option value="all">كل القرارات</option>
-            <option value="include">include</option>
-            <option value="exclude">exclude</option>
-            <option value="unclear">unclear</option>
-            <option value="pending">pending</option>
-          </select>
-          <select id="source-filter">
-            <option value="all">كل المصادر</option>
-            <option value="PubMed">PubMed</option>
-            <option value="ScienceDirect/Scopus">ScienceDirect/Scopus</option>
-            <option value="Other">أخرى</option>
-          </select>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>#</th><th>المصدر</th><th>السنة</th><th>العنوان / المؤلف</th><th>القرار</th><th>سبب الاستبعاد</th></tr></thead>
-            <tbody id="papers-tbody"></tbody>
-          </table>
-        </div>
-        <div class="pager">
-          <button class="btn" id="prev-page">السابق</button>
-          <span id="page-info">صفحة 1 من 1</span>
-          <button class="btn" id="next-page">التالي</button>
-          <select id="page-size">
-            <option value="25">25 / صفحة</option>
-            <option value="50" selected>50 / صفحة</option>
-            <option value="100">100 / صفحة</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <section id="qa-tab">
-      <div class="card">
-        <h2>تدقيق جودة البيانات قبل الرفع إلى GitHub</h2>
-        <ul id="qa-list"></ul>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const DB_LIST = [
-      { tier:"core", label:"الأساسية", name:"PubMed / MEDLINE", type:"فهرس رئيسي", note:"الوراثة والطب" },
-      { tier:"core", label:"الأساسية", name:"Embase", type:"فهرس رئيسي", note:"الدراسات الأوروبية والأدوية" },
-      { tier:"core", label:"الأساسية", name:"Scopus", type:"فهرس رئيسي", note:"اقتباسات متعددة التخصصات" },
-      { tier:"core", label:"الأساسية", name:"Web of Science Core Collection", type:"فهرس رئيسي", note:"انتقائية عالية" },
-      { tier:"regional", label:"الإقليمية", name:"IMEMR (WHO)", type:"إقليمي", note:"شرق المتوسط والدول العربية" },
-      { tier:"regional", label:"الإقليمية", name:"AJOL", type:"إقليمي", note:"المجلات الأفريقية" },
-      { tier:"sub", label:"الفرعية والتكميلية", name:"ScienceDirect", type:"فرعي / نص كامل", note:"افصل عدّه عن Scopus" },
-      { tier:"sub", label:"الفرعية والتكميلية", name:"Cochrane CENTRAL", type:"تكميلي", note:"التجارب والدراسات السريرية" },
-      { tier:"sub", label:"الفرعية والتكميلية", name:"OpenAlex", type:"تكميلي", note:"فهرس مفتوح للربط" },
-      { tier:"sub", label:"الفرعية والتكميلية", name:"Europe PMC", type:"تكميلي", note:"نصوص كاملة وما قبل الطباعة" },
-      { tier:"sub", label:"الفرعية والتكميلية", name:"Google Scholar", type:"تكميلي", note:"أدب رمادي وتغطية واسعة" },
-      { tier:"sub", label:"الفرعية والتكميلية", name:"GWAS Catalog", type:"تكميلي", note:"دراسات الارتباط الجيني" }
-    ];
-
-    let papers = JSON.parse(localStorage.getItem("retn_papers_v1") || "[]");
-    let page = 1;
-
-    // Tabs
-    document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll("nav button").forEach(x => x.classList.remove("active"));
-      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
-      b.classList.add("active");
-      document.getElementById(b.dataset.tab).classList.add("active");
-    }));
-
-    // DB Table
-    function renderDBs() {
-      const f = document.getElementById("tier-filter").value;
-      const tb = document.getElementById("db-tbody");
-      tb.innerHTML = DB_LIST.filter(d => f === "all" || d.tier === f)
-        .map(d => `<tr><td>${d.label}</td><td><strong>${d.name}</strong></td><td>${d.type}</td><td>${d.note}</td></tr>`).join("");
-    }
-    document.getElementById("tier-filter").addEventListener("change", renderDBs);
-    renderDBs();
-
-    function normDecision(v) {
-      const s = String(v || "").trim().toLowerCase();
-      if (s === "include") return "include";
-      if (s === "exclude") return "exclude";
-      if (s === "unclear") return "unclear";
-      return "pending";
-    }
-
-    function normalizeRows(rawRows) {
-      let currentSource = "PubMed";
-      const out = [];
-      for (const r of rawRows) {
-        const vals = Object.values(r).map(x => String(x ?? "").trim());
-        const joined = vals.join(" ");
-        if (/pubmed\s*n\s*=/i.test(joined)) { currentSource = "PubMed"; continue; }
-        if (/science\s*direct.*scopus/i.test(joined)) { currentSource = "ScienceDirect/Scopus"; continue; }
-        const no = r["No."] ?? r["No"] ?? vals[1] ?? "";
-        const title = r["Title/Author"] ?? r["Title_Author"] ?? vals[2] ?? "";
-        if (!title || /^title\/author$/i.test(String(title).trim())) continue;
-        const year = r["Year"] ?? vals[3] ?? "";
-        const dec = normDecision(r["Decision"] ?? vals[4] ?? "");
-        const reason = r["Reason of exclusion"] ?? r["Reason"] ?? vals[5] ?? "";
-        out.push({ no, source: currentSource, year: String(year).trim(), title: String(title).trim(), decision: dec, reason: String(reason).trim() });
-      }
-      return out;
-    }
-
-    document.getElementById("file-input").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const buf = await file.arrayBuffer();
-      const wb = XLSX.read(buf, { type: "array" });
-      const ws = wb.Sheets[wb.SheetNames[0]];
-      const raw = XLSX.utils.sheet_to_json(ws, { defval: "" });
-      const parsed = normalizeRows(raw);
-      papers = papers.concat(parsed);
-      localStorage.setItem("retn_papers_v1", JSON.stringify(papers));
-      page = 1;
-      renderAll();
-    });
-
-    function getFiltered() {
-      const q = document.getElementById("search-box").value.trim().toLowerCase();
-      const dec = document.getElementById("decision-filter").value;
-      const src = document.getElementById("source-filter").value;
-      return papers.filter(p => {
-        if (dec !== "all" && p.decision !== dec) return false;
-        if (src !== "all" && p.source !== src) return false;
-        if (q && !(p.title + " " + p.reason + " " + p.year).toLowerCase().includes(q)) return false;
-        return true;
-      });
-    }
-
-    function renderKPIs() {
-      const total = papers.length;
-      const inc = papers.filter(p => p.decision === "include").length;
-      const exc = papers.filter(p => p.decision === "exclude").length;
-      const pend = papers.filter(p => p.decision === "pending" || p.decision === "unclear").length;
-      document.getElementById("kpi-row").innerHTML = `
-        <div class="kpi"><span>إجمالي السجلات</span><strong>${total}</strong></div>
-        <div class="kpi"><span>مقبولة (Include)</span><strong>${inc}</strong></div>
-        <div class="kpi"><span>مستبعدة (Exclude)</span><strong>${exc}</strong></div>
-        <div class="kpi"><span>غير محسومة / معلقة</span><strong>${pend}</strong></div>`;
-    }
-
-    function renderQA() {
-      const missingYear = papers.filter(p => !/^\d{4}$/.test(p.year)).length;
-      const excNoReason = papers.filter(p => p.decision === "exclude" && !p.reason).length;
-      document.getElementById("qa-list").innerHTML = `
-        <li>إجمالي السجلات المحمّلة: <strong>${papers.length}</strong></li>
-        <li>سجلات بسنة غير قياسية أو فارغة: <strong>${missingYear}</strong></li>
-        <li>سجلات مستبعدة بدون سبب موثّق: <strong>${excNoReason}</strong></li>`;
-    }
-
-    function renderTable() {
-      const rows = getFiltered();
-      const size = parseInt(document.getElementById("page-size").value, 10);
-      const totalPages = Math.max(1, Math.ceil(rows.length / size));
-      page = Math.min(page, totalPages);
-      const slice = rows.slice((page - 1) * size, page * size);
-      document.getElementById("papers-tbody").innerHTML = slice.map((p, i) => `
-        <tr>
-          <td>${(page - 1) * size + i + 1}</td>
-          <td><span class="badge">${p.source}</span></td>
-          <td>${p.year || "-"}</td>
-          <td>${p.title.slice(0, 240)}${p.title.length > 240 ? "…" : ""}</td>
-          <td><span class="badge ${p.decision === "include" ? "inc" : p.decision === "exclude" ? "exc" : ""}">${p.decision}</span></td>
-          <td>${p.reason || "-"}</td>
-        </tr>`).join("");
-      document.getElementById("page-info").textContent = `صفحة ${page} من ${totalPages} (المعروض: ${rows.length})`;
-    }
-
-    function dedupePapers() {
-      const seen = new Set();
-      const before = papers.length;
-      papers = papers.filter(p => {
-        const key = (p.title.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, "").slice(0, 80)) + "|" + p.year;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      });
-      localStorage.setItem("retn_papers_v1", JSON.stringify(papers));
-      alert(`تمت إزالة ${before - papers.length} سجل مكرر تقريبي.`);
-      renderAll();
-    }
-
-    function exportCleanCSV() {
-      const header = ["No","Source","Year","Title_Author","Decision","Reason"];
-      const lines = [header.join(",")].concat(papers.map(p =>
-        [p.no, p.source, p.year, p.title, p.decision, p.reason].map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(",")
-      ));
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "RETN_T2DM_cleaned_papers.csv";
-      a.click();
-    }
-
-    function renderAll() { renderKPIs(); renderQA(); renderTable(); }
-    ["search-box","decision-filter","source-filter","page-size"].forEach(id =>
-      document.getElementById(id).addEventListener("input", () => { page = 1; renderTable(); })
-    );
-    document.getElementById("prev-page").addEventListener("click", () => { if (page > 1) { page--; renderTable(); } });
-    document.getElementById("next-page").addEventListener("click", () => { page++; renderTable(); });
-    renderAll();
-  </script>
-</body>
-</html>
+          <button class="btn btn-sec" onclick="dedupePapers()">كشف وإزالة التكرار</button>
+          <button class="btn" onclick="exportCleanCSV()">
