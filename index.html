@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المراجعة المنهجية — RETN ومرض السكري من النوع الثاني</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --p1: #1d4ed8;
+      --p2: #0f766e;
+      --p3: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 2rem 1.25rem;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: 1rem;
+    }
+    nav button {
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      padding: .5rem .9rem;
+      border-radius: .6rem;
+      cursor: pointer;
+      font-size: .95rem;
+    }
+    nav button.active { background: #fff; color: #0f172a; font-weight: 600; }
+    main { padding: 1.5rem 1.25rem 3rem; }
+    section { display: none; }
+    section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .pyramid-level {
+      border-radius: .75rem;
+      padding: 1rem 1.25rem;
+      margin: .6rem auto;
+      color: #fff;
+      text-align: center;
+    }
+    .lvl-top { width: 65%; background: var(--p1); }
+    .lvl-mid { width: 82%; background: var(--p2); }
+    .lvl-base { width: 100%; background: var(--p3); }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: .9rem;
+      border-radius: .6rem;
+      overflow-x: auto;
+      font-size: .85rem;
+      direction: ltr;
+      text-align: left;
+    }
+    .copy-btn {
+      background: #1d4ed8; color: #fff; border: 0;
+      padding: .45rem .85rem; border-radius: .5rem; cursor: pointer;
+    }
+    .check-row {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .55rem 0; border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 640px) {
+      .lvl-top, .lvl-mid, .lvl-base { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>بوابة المراجعة المنهجية: RETN ومرض السكري من النوع الثاني (العالم العربي)</h1>
+      <p>تسلسل هرمي لقواعد البيانات، استراتيجيات البحث، وتتبع تقدم الفريق وفق PROSPERO وPRISMA 2020.</p>
+      <nav id="tabs">
+        <button data-tab="pyramid" class="active">الهرم وقواعد البيانات</button>
+        <button data-tab="queries">الجمل الشرطية</button>
+        <button data-tab="checklist">تتبع الفريق</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="pyramid" class="active">
+      <div class="card">
+        <h2>التسلسل الهرمي (من الأعم في القاعدة إلى الأدق في القمة)</h2>
+        <div class="pyramid-level lvl-top">
+          <strong>1. الركيزة الأساسية (1–4):</strong> PubMed/MEDLINE، Embase، Scopus، Web of Science Core Collection
+        </div>
+        <div class="pyramid-level lvl-mid">
+          <strong>2. التغطية العربية والإقليمية (5–6):</strong> IMEMR (WHO)، AJOL
+        </div>
+        <div class="pyramid-level lvl-base">
+          <strong>3. التدقيق والتكميل (7–11):</strong> Cochrane CENTRAL، OpenAlex، Europe PMC، Google Scholar، GWAS Catalog
+        </div>
+      </div>
+    </section>
+
+    <section id="queries">
+      <div class="card">
+        <h3>PubMed / MEDLINE</h3>
+        <pre id="q-pubmed">("RETN"[Title/Abstract] OR "resistin"[Title/Abstract] OR "resistance to insulin"[Title/Abstract] OR "Resistin"[Mesh]) AND ("polymorphism*"[Title/Abstract] OR "variant*"[Title/Abstract] OR "mutation*"[Title/Abstract] OR "SNP"[Title/Abstract] OR "single nucleotide polymorphism*"[Title/Abstract] OR "genotype*"[Title/Abstract] OR "allele*"[Title/Abstract] OR "genetic variation"[Title/Abstract] OR "genetic variant*"[Title/Abstract] OR "Polymorphism, Genetic"[Mesh] OR "Genotype"[Mesh]) AND ("type 2 diabetes"[Title/Abstract] OR "type II diabetes"[Title/Abstract] OR "T2DM"[Title/Abstract] OR "non-insulin-dependent diabetes"[Title/Abstract] OR "NIDDM"[Title/Abstract] OR "Diabetes Mellitus, Type 2"[Mesh])</pre>
+        <button class="copy-btn" onclick="copyQuery('q-pubmed')">نسخ الاستعلام</button>
+      </div>
+      <div class="card">
+        <h3>Google Scholar (تكميلي)</h3>
+        <pre id="q-gs">("RETN" OR "resistin") (polymorphism OR variant OR SNP OR "rs1862513" OR "rs3745367") ("type 2 diabetes" OR T2DM) Arab</pre>
+        <button class="copy-btn" onclick="copyQuery('q-gs')">نسخ الاستعلام</button>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="card">
+        <h2>قائمة تتبع البحث (تُحفظ محلياً في المتصفح)</h2>
+        <div id="checklist-items"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const dbs = [
+      "MEDLINE / PubMed", "Embase", "Scopus", "Web of Science Core Collection",
+      "IMEMR (WHO)", "AJOL", "Cochrane CENTRAL", "OpenAlex",
+      "Europe PMC", "Google Scholar", "GWAS Catalog"
+    ];
+    const tabs = document.querySelectorAll("nav button");
+    tabs.forEach(btn => btn.addEventListener("click", () => {
+      tabs.forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("main section").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    }));
+
+    function copyQuery(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text);
+    }
+
+    const listEl = document.getElementById("checklist-items");
+    const saved = JSON.parse(localStorage.getItem("retn_sr_checks") || "{}");
+    dbs.forEach((name, i) => {
+      const row = document.createElement("label");
+      row.className = "check-row";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!saved[i];
+      cb.addEventListener("change", () => {
+        saved[i] = cb.checked;
+        localStorage.setItem("retn_sr_checks", JSON.stringify(saved));
+      });
+      const span = document.createElement("span");
+      span.textContent = name;
+      row.append(cb, span);
+      listEl.appendChild(row);
+    });
+  </script>
+</body>
+</html>
